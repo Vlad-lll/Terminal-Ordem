@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terminal da Ordem</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="crt-overlay"></div> 
+
+    <div class="terminal-container">
+        <header>
+            <h1>[ORDO REALITAS]</h1>
+            <p>SISTEMA TÁTICO DE AGENTE - v1.0</p>
+            <hr>
+        </header>
+
+        <main>
+            <section class="status-section">
+                <div class="bar-container hp">
+                    <label>PV (Vida):</label>
+                    <input type="number" id="hpAtual" value="20"> / <input type="number" id="hpMax" value="20">
+                </div>
+                <div class="bar-container pe">
+                    <label>PE (Esforço):</label>
+                    <input type="number" id="peAtual" value="10"> / <input type="number" id="peMax" value="10">
+                </div>
+                <div class="bar-container sanidade">
+                    <label>SAN (Sanidade):</label>
+                    <input type="number" id="sanAtual" value="40"> / <input type="number" id="sanMax" value="40">
+                </div>
+            </section>
+
+            <section class="attributes-section">
+                <h3>> ATRIBUTOS_</h3>
+                <div class="atributos-grid">
+                    <div><label>AGI:</label><input type="number" id="atrAgi" value="1" min="0" max="5"></div>
+                    <div><label>INT:</label><input type="number" id="atrInt" value="1" min="0" max="5"></div>
+                    <div><label>VIG:</label><input type="number" id="atrVig" value="1" min="0" max="5"></div>
+                    <div><label>PRE:</label><input type="number" id="atrPre" value="1" min="0" max="5"></div>
+                    <div><label>FOR:</label><input type="number" id="atrFor" value="1" min="0" max="5"></div>
+                </div>
+            </section>
+
+            <section class="action-section">
+                <h3>> COMANDOS_</h3>
+                <button onclick="rolarDados()">[ ROLAR TESTE DE ATRIBUTO ]</button>
+            </section>
+
+            <section class="log-section">
+                <h3>> LOG_DE_SISTEMA_</h3>
+                <div id="logTerminal" class="log-box">
+                    <p>> Aguardando comando do Agente...</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

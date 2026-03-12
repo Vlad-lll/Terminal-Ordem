@@ -1,0 +1,93 @@
+/* Configuração base da página */
+body {
+    background-color: #050505;
+    color: #f800c2; /* Verde clássico de terminal */
+    font-family: 'VT323', monospace; /* A fonte retro que importamos no HTML */
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    text-shadow: 0 0 5px rgba(255, 0, 234, 0.5); /* Brilho nas letras */
+}
+
+/* O Segredo do Efeito de TV Antiga (Scanlines) */
+.crt-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none; /* Deixa você clicar através do efeito */
+    z-index: 100;
+}
+
+/* A Caixa Principal do Terminal */
+.terminal-container {
+    border: 2px solid #96047d;
+    padding: 25px;
+    width: 90%;
+    max-width: 550px;
+    background-color: #0a0a0a;
+    box-shadow: 0 0 20px rgba(0, 255, 65, 0.15);
+    z-index: 10;
+}
+
+h1, h3, p { margin: 0; padding: 5px 0; letter-spacing: 1px; }
+hr { border-color: #aa0caf; margin-bottom: 20px; box-shadow: 0 0 5px #860265; }
+
+/* Estilizando as caixas de número para parecerem texto de terminal */
+input[type="number"] {
+    background: transparent;
+    border: none;
+    border-bottom: 1px dashed #92047f;
+    color: #9705aa;
+    font-family: 'VT323', monospace;
+    font-size: 22px;
+    width: 45px;
+    text-align: center;
+}
+input[type="number"]:focus { outline: none; border-bottom: 1px solid white; color: white;}
+
+/* Cores específicas do Sistema Ordem Paranormal */
+.hp label, .hp input { color: #ff3333; border-color: #ff3333; text-shadow: 0 0 5px rgba(255, 51, 51, 0.5); }
+.pe label, .pe input { color: #ffd700; border-color: #ffd700; text-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+.sanidade label, .sanidade input { color: #aa00ff; border-color: #aa00ff; text-shadow: 0 0 5px rgba(170, 0, 255, 0.5); } /* Roxo ocultista / Paranormal */
+
+.bar-container { margin-bottom: 10px; font-size: 20px; }
+
+.atributos-grid {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0 25px 0;
+    font-size: 22px;
+}
+
+/* Botão de Ação */
+button {
+    background-color: transparent;
+    border: 1px solid #97089c;
+    color: #bc08cc;
+    font-family: 'VT323', monospace;
+    font-size: 24px;
+    padding: 12px;
+    width: 100%;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-bottom: 20px;
+}
+
+button:hover {
+    background-color: #db07ca;
+    color: #050505;
+    box-shadow: 0 0 15px #6c0281;
+}
+
+/* Caixa de mensagens rolando na tela */
+.log-box {
+    border: 1px solid #a802ad;
+    height: 150px;
+    padding: 10px;
+    overflow-y: auto;
+    background-color: #020202;
+    font-size: 18px;
+}
